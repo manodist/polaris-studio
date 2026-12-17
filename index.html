@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta name="referrer" content="no-referrer">
-  <title>북극성 AI Studio 2.0 · 디지털 집무실 입장</title>
+  <title>북극성 AI Studio 2.6.0 · 디지털 집무실 입장</title>
   <meta name="theme-color" content="#0d1628">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
@@ -34,6 +34,7 @@
       font-size: 13px;
     }
     header { font: 700 12px monospace; letter-spacing: 2px; color: #92ebd3; }
+    @media(max-width:480px) { main header { font-size: 10px; letter-spacing: 0; } }
     header b { color: #ffcf84; font-size: 22px; }
     section {
       margin: 18px 0;
@@ -99,25 +100,25 @@
 <body>
   <main>
     <header>
-      <span><b>✦</b> POLARIS / STUDIO 2.0</span>
+      <span><b>✦</b> POLARIS / STUDIO 2.6.0</span>
       <span>PRIVATE OFFICE</span>
     </header>
     <section>
-      <canvas width="320" height="116" aria-label="별이 뜬 도시를 배경으로 다섯 AI가 함께 일하는 도트 편집실"></canvas>
+      <canvas width="320" height="116" aria-label="별이 뜬 도시를 배경으로 AI 캐릭터 6명이 함께 일하는 도트 편집실"></canvas>
       <article>
-        <div class="badge">AI 통합 업무 관제실 · v2.0</div>
+        <div class="badge">AI 통합 업무 관제실 · v2.6.0</div>
         <h1>북극성 AI Studio</h1>
-        <p>실장님을 위한 디지털 집무실입니다. 업무 지시, 의사결정, AI 회의, 인수인계 및 브랜드 성과를 한곳에서 관제하세요.</p>
-        <!-- 북극성 AI Studio 2.0 전용 비공개 GAS 웹앱 URL (배포 @1) -->
+        <p><strong>사무실 캐릭터 6명 · 기본 AI 비서 10명</strong><br>업무 지시, 의사결정, AI 회의, 인수인계 및 브랜드 성과를 한곳에서 관제하세요.</p>
+        <!-- 북극성 AI Studio 전용 비공개 GAS 웹앱 URL -->
         <a class="enter" href="https://script.google.com/macros/s/AKfycby6VNhSln5umOCcR6zdqtDSC0ETi7dmvhkFSu-3IMXy0OxBbhug4QJX0b541l4KNoXrmQ/exec">
-          Google 계정으로 2.0 집무실 입장 <span>→</span>
+          Google 계정으로 집무실 입장 <span>→</span>
         </a>
         <small>승인된 Google 계정으로만 열립니다. (기존 18개 운영 시트 실시간 연동)</small>
       </article>
     </section>
     <details hidden>
-      <summary>이 브라우저에 남은 이전 할 일 (2.0 이관용 내려받기)</summary>
-      <p>아래 JSON 파일을 내려받은 뒤 2.0 관제실 [연동·환경 설정] 또는 [전체 업무 → 구버전 이관]에서 업로드하면 그대로 가져올 수 있습니다.</p>
+      <summary>이 브라우저에 남은 이전 할 일 (이관용 내려받기)</summary>
+      <p>아래 JSON 파일을 내려받은 뒤 관제실 [연동·환경 설정] 또는 [전체 업무 → 구버전 이관]에서 업로드하면 그대로 가져올 수 있습니다.</p>
       <ul></ul>
       <button type="button">이전 목록 내려받기 (polaris-tasks.json)</button>
     </details>
@@ -157,8 +158,8 @@
       b(x, 0, 1, 20, ink); b(x - 4, 18, 9, 4, '#de8160'); b(x - 7, 22, 15, 3, gold); b(x - 3, 25, 7, 2, '#fffbd0');
     }
     for (let y = 69; y < 116; y += 6) b(0, y, 320, 5, '#60485f');
-    for (let i = 0; i < 5; i++) {
-      const x = 44 + i * 58, y = i % 2 ? 64 : 74, c = colors[i];
+    // 앱과 같은 자리에 같은 색으로 캐릭터를 그립니다.
+    for (const [x, y, c] of [[30,74,"#E27D57"],[82,64,"#F8FAFC"],[134,74,"#8E75FF"],[186,64,"#34D399"],[238,74,"#3B82F6"],[290,64,"#E6C89C"]]) {
       b(x - 11, y + 4, 22, 15, ink); b(x - 1, y - 16, 2, 8, ink); b(x - 2, y - 17, 4, 4, c);
       b(x - 12, y - 9, 24, 16, ink); b(x - 9, y - 11, 18, 21, ink);
       b(x - 10, y - 7, 20, 12, c); b(x - 7, y - 9, 14, 16, c); b(x - 8, y - 5, 16, 9, ink);
