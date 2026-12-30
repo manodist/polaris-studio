@@ -1,0 +1,13 @@
+# Orca 작업공간별 환경 설정 (사용법: README의 "작업공간별 환경" 참고)
+scripts:
+  # 정적 사이트라 설치할 패키지가 없으므로, PWA 설정 파일이 올바른 JSON인지만 확인합니다.
+  setup: node -e "JSON.parse(require('fs').readFileSync('manifest.webmanifest','utf8'))"
+
+# docker.cmd는 Windows에서 docker.mjs를 실행해 주는 한 줄짜리 실행기입니다.
+environmentRecipes:
+  - id: local-docker
+    name: 로컬 Docker (Codex)
+    create: .\scripts\orca-vm\docker.cmd create
+    suspend: .\scripts\orca-vm\docker.cmd suspend
+    resume: .\scripts\orca-vm\docker.cmd resume
+    destroy: .\scripts\orca-vm\docker.cmd destroy
